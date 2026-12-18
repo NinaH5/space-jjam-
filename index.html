@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Jam 1996 | Tune Squad HQ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#090b28;
+  --blue:#193c9b;
+  --cyan:#40e6ff;
+  --pink:#ff4eb8;
+  --gold:#ffe35b;
+  --white:#fffdf5;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:var(--navy);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button,a {font:inherit}
+button {cursor:pointer}
+
+.stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(2px 2px at 90px 80px,var(--cyan),transparent),
+    radial-gradient(2px 2px at 160px 140px,#fff,transparent);
+  background-size:210px 190px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#090b28e8;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff25;
+}
+
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  font:900 1.8rem 'Barlow Condensed';
+  color:var(--gold);
+  text-decoration:none;
+}
+
+.brand span {color:var(--cyan)}
+
+nav {display:flex;gap:25px}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:800;
+}
+
+nav a:hover {color:var(--gold)}
+
+.menu {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:1.6rem;
+}
+
+.hero {
+  max-width:1200px;
+  min-height:650px;
+  margin:auto;
+  padding:80px 5%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:30px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.hero h1 {
+  font:900 clamp(4rem,9vw,8rem)/.85 'Barlow Condensed';
+  margin:20px 0;
+  text-transform:uppercase;
+  text-shadow:5px 6px 0 #172e7c;
+}
+
+.hero h1 em {
+  display:block;
+  color:var(--gold);
+  font-style:normal;
+}
+
+.hero p {
+  color:#d5dcff;
+  line-height:1.8;
+  max-width:500px;
+}
+
+.actions {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.btn {
+  border:0;
+  border-radius:40px;
+  padding:14px 23px;
+  font-weight:900;
+  text-decoration:none;
+  display:inline-block;
+  transition:.25s;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+}
+
+.primary {
+  background:var(--gold);
+  color:#10122e;
+  box-shadow:0 5px 0 #b58c22;
+}
+
+.secondary {
+  color:white;
+  background:#ffffff12;
+  border:1px solid #ffffff60;
+}
+
+.hero-art {
+  min-height:400px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.planet {
+  width:min(36vw,350px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#9df8ff,#3287d8 25%,#193c9b 65%,#10104c);
+  box-shadow:0 0 80px #3adfff66;
+  position:relative;
+  animation:float 5s infinite ease-in-out;
+}
+
+.planet:before {
+  content:"";
+  position:absolute;
+  width:145%;
+  height:27%;
+  border:15px solid var(--pink);
+  border-radius:50%;
+  left:-22%;
+  top:38%;
+  transform:rotate(-18deg);
+}
+
+.basketball {
+  position:absolute;
+  right:5%;
+  top:5%;
+  font-size:6rem;
+  animation:spin 12s linear infinite;
+}
+
+.badge {
+  position:absolute;
+  bottom:10%;
+  left:0;
+  background:var(--pink);
+  color:#180d36;
+  padding:13px 18px;
+  font:900 1.2rem 'Barlow Condensed';
+  transform:rotate(-8deg);
+}
+
+@keyframes float {
+  50% {transform:translateY(-16px)}
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg)}
+}
+
+.ticker {
+  background:var(--gold);
+  color:#11132c;
+  overflow:hidden;
+  white-space:nowrap;
+  padding:12px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.ticker div {
+  animation:marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+  to {transform:translateX(-50%)}
+}
+
+section {
+  max-width:1200px;
+  margin:auto;
+  padding:85px 5%;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:35px;
+}
+
+.section-head h2 {
+  font:900 clamp(3rem,6vw,5rem)/.9 'Barlow Condensed';
+  margin:10px 0;
+  text-transform:uppercase;
+}
+
+.section-head p {
+  max-width:420px;
+  color:#c3c9e9;
+  line-height:1.7;
+}
+
+.team-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.player {
+  text-align:left;
+  color:white;
+  font:inherit;
+  width:100%;
+  cursor:pointer;
+  padding:20px;
+  min-height:250px;
+  border:1px solid #ffffff25;
+  border-radius:20px;
+  background:linear-gradient(145deg,#1a2c70,#14143f);
+  transition:.25s;
+}
+
+.player:hover,.player:focus-visible {
+  transform:translateY(-9px);
+  border-color:var(--cyan);
+  box-shadow:0 15px 35px #0008;
+  outline:2px solid var(--cyan);
+}
+
+.player .emoji {
+  font-size:4rem;
+  display:block;
+  margin:10px 0 18px;
+}
+
+.player h3 {
+  font:900 1.8rem 'Barlow Condensed';
+  margin:5px 0;
+  text-transform:uppercase;
+}
+
+.player small {
+  color:var(--cyan);
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.player p {
+  font-size:.85rem;
+  line-height:1.6;
+  color:#cbd2f4;
+}
+
+.tap-hint {
+  color:var(--gold);
+  font-size:.75rem;
+  font-weight:900;
+}
+
+.callout {
+  background:linear-gradient(110deg,#172c7d,#3d1c75);
+  border:1px solid #ffffff30;
+  border-radius:28px;
+  padding:38px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:25px;
+}
+
+.callout h2 {
+  font:900 clamp(2.5rem,5vw,4rem) 'Barlow Condensed';
+  margin:10px 0;
+}
+
+.callout p {
+  color:#dce2ff;
+  line-height:1.7;
+}
+
+.bigball {
+  font-size:7rem;
+  animation:float 4s infinite;
+}
+
+.game-wrap {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.game-copy p {
+  color:#cbd2f4;
+  line-height:1.8;
+}
+
+.court {
+  height:320px;
+  border:7px solid #f7d8a0;
+  border-radius:22px;
+  position:relative;
+  overflow:hidden;
+  background:repeating-linear-gradient(90deg,#c76a34 0 45px,#b95c2e 45px 90px);
+}
+
+.court:before {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:50%;
+  border-top:2px solid #ffe5bb;
+}
+
+.court:after {
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  border:3px solid #ffe5bb;
+  border-radius:50%;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+
+.hoop {
+  position:absolute;
+  right:28px;
+  top:45px;
+  width:70px;
+  height:70px;
+  border:7px solid white;
+  border-bottom:0;
+  border-radius:50% 50% 0 0;
+  z-index:2;
+}
+
+.ball {
+  position:absolute;
+  bottom:28px;
+  left:14%;
+  font-size:48px;
+  border:0;
+  background:none;
+  z-index:3;
+  transition:.6s;
+}
+
+.score {
+  position:absolute;
+  top:15px;
+  left:15px;
+  z-index:4;
+  background:#090b28dd;
+  padding:9px 13px;
+  border-radius:10px;
+  font-weight:900;
+}
+
+.game-message {
+  color:var(--gold);
+  font-weight:800;
+  margin-top:15px;
+  min-height:25px;
+}
+
+.facts {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.fact {
+  padding:25px;
+  border:1px solid #ffffff25;
+  background:#ffffff0b;
+  border-radius:18px;
+}
+
+.fact b {
+  display:block;
+  font:900 2.5rem 'Barlow Condensed';
+  color:var(--gold);
+}
+
+.fact p {
+  color:#cbd2f4;
+  line-height:1.6;
+}
+
+footer {
+  padding:35px;
+  text-align:center;
+  color:#aeb7df;
+  border-top:1px solid #ffffff20;
+}
+
+footer strong {color:var(--gold)}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#030416e8;
+  display:none;
+  place-items:center;
+  padding:20px;
+  z-index:50;
+}
+
+.modal.open {display:grid}
+
+.modal-card {
+  width:100%;
+  max-width:600px;
+  max-height:90vh;
+  overflow:auto;
+  background:radial-gradient(circle at top right,#3a3280,#141a4b 60%);
+  border:1px solid #ffffff40;
+  border-radius:24px;
+  padding:30px;
+  position:relative;
+  box-shadow:0 25px 80px #0009;
+}
+
+.modal-card h2 {
+  font:900 2.8rem 'Barlow Condensed';
+  margin:10px 0;
+}
+
+.modal-card p {
+  color:#d4daf7;
+  line-height:1.7;
+}
+
+.close {
+  position:absolute;
+  right:17px;
+  top:10px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:2rem;
+}
+
+.character-hero {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin:20px 0;
+}
+
+.portrait {font-size:5rem}
+
+.character-tag {
+  display:inline-block;
+  background:var(--cyan);
+  color:#11132c;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:.7rem;
+  font-weight:900;
+}
+
+.character-stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:20px 0;
+}
+
+.character-stats div {
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  padding:13px;
+  border-radius:12px;
+}
+
+.character-stats b {
+  display:block;
+  color:var(--gold);
+  font:900 1.4rem 'Barlow Condensed';
+}
+
+.character-stats small {color:#d4daf7}
+
+.profile-nav {
+  display:flex;
+  gap:10px;
+}
+
+.profile-nav button {flex:1}
+
+.quiz-options {
+  display:grid;
+  gap:10px;
+  margin-top:20px;
+}
+
+.quiz-options button {
+  padding:13px;
+  border:1px solid #ffffff35;
+  border-radius:12px;
+  background:#ffffff12;
+  color:white;
+  text-align:left;
+}
+
+.quiz-options button:hover {border-color:var(--gold)}
+
+@media(max-width:800px) {
+  .hero {grid-template-columns:1fr;text-align:center}
+  .hero p {margin:auto}
+  .actions {justify-content:center}
+  .planet {width:250px}
+  .section-head {display:block}
+  .team-grid {grid-template-columns:repeat(2,1fr)}
+  .game-wrap {grid-template-columns:1fr}
+}
+
+@media(max-width:560px) {
+  .menu {display:block}
+  nav {
+    display:none;
+    position:absolute;
+    top:60px;
+    left:0;
+    right:0;
+    background:var(--navy);
+    padding:20px;
+    flex-direction:column;
+  }
+  nav.show {display:flex}
+  .hero h1 {font-size:4.5rem}
+  .hero-art {min-height:300px}
+  .team-grid {gap:10px}
+  .player {padding:14px;min-height:230px}
+  .player .emoji {font-size:3rem}
+  .callout {grid-template-columns:1fr;padding:25px}
+  .bigball {display:none}
+  .facts {grid-template-columns:1fr}
+  .character-stats {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="brand">SPACE <span>JAM</span> '96</a>
+    <button class="menu" id="menuBtn">☰</button>
+    <nav id="navLinks">
+      <a href="#squad">THE SQUAD</a>
+      <a href="#mission">THE MISSION</a>
+      <a href="#court">PLAY BALL</a>
+      <a href="#trivia">TRIVIA</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">THE GALAXY'S GREATEST GAME IS BACK</div>
+    <h1>Welcome to <em>Space Jam!</em></h1>
+    <p>
+      Big hoops. Bigger laughs. One wildly out-of-this-world
+      basketball showdown. The Tune Squad needs you on the team!
+    </p>
+    <div class="actions">
+      <a href="#court" class="btn primary">🏀 Take the shot</a>
+      <a href="#squad" class="btn secondary">Meet the squad ↘</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="planet"></div>
+    <div class="basketball">🏀</div>
+    <div class="badge">TUNE SQUAD HQ</div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div>
+    ✦ TUNE SQUAD FOREVER ✦ BIG GAME ENERGY
+    ✦ FROM THE COURT TO THE COSMOS ✦ LET'S JAM
+    ✦ TUNE SQUAD FOREVER ✦ BIG GAME ENERGY
+    ✦ FROM THE COURT TO THE COSMOS ✦ LET'S JAM
+  </div>
+</div>
+
+<section id="squad">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">MEET YOUR STARTING LINEUP</div>
+      <h2>The Tune Squad</h2>
+    </div>
+    <p>
+      A legendary crew of cartoon all-stars.
+      Click any character to discover their player profile!
+    </p>
+  </div>
+
+  <div class="team-grid" id="teamGrid"></div>
+</section>
+
+<section id="mission">
+  <div class="callout">
+    <div>
+      <div class="eyebrow">THE STORY • THE STAKES • THE SLAM</div>
+      <h2>One team. One shot. One big jam.</h2>
+      <p>
+        When a group of alien theme-park misfits challenges the
+        Looney Tunes to a basketball game, the fate of the Tune
+        Squad's world hangs in the balance. Their plan? Recruit
+        a basketball legend, rally the crew, and play the game
+        of their lives.
+      </p>
+      <a href="#trivia" class="btn primary">Test your knowledge →</a>
+    </div>
+    <div class="bigball">🌌🏀</div>
+  </div>
+</section>
+
+<section id="court">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">YOUR MOMENT HAS ARRIVED</div>
+      <h2>Take the shot!</h2>
+    </div>
+    <p>Hit shoot and see if you can score a basket!</p>
+  </div>
+
+  <div class="game-wrap">
+    <div class="game-copy">
+      <h2>HOW TO PLAY</h2>
+      <p>
+        Press SHOOT and watch the ball fly.
+        Every attempt is a new chance to score.
+        Become the court's MVP!
+      </p>
+      <div class="actions">
+        <button class="btn primary" id="shootBtn">🏀 SHOOT!</button>
+        <button class="btn secondary" id="resetBtn">Reset score</button>
+      </div>
+      <div class="game-message" id="gameMessage">
+        The crowd is waiting. Make it count!
+      </div>
+    </div>
+
+    <div class="court">
+      <div class="score">SCORE: <span id="score">0</span></div>
+      <div class="hoop"></div>
+      <button class="ball" id="ball">🏀</button>
+    </div>
+  </div>
+</section>
+
+<section id="trivia">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">TUNE SQUAD BRAIN CHECK</div>
+      <h2>Space Jam Trivia</h2>
+    </div>
+    <p>Think you know your intergalactic basketball history?</p>
+  </div>
+
+  <div class="callout">
+    <div>
+      <h2>Ready, player one?</h2>
+      <p>Three questions. No time-outs. Just Space Jam knowledge.</p>
+      <button class="btn primary" id="quizBtn">Start the quiz ✦</button>
+    </div>
+    <div class="bigball">🏆</div>
+  </div>
+</section>
+
+<section>
+  <div class="facts">
+    <div class="fact">
+      <b>1996</b>
+      <p>The year the original Space Jam movie hit theaters.</p>
+    </div>
+    <div class="fact">
+      <b>TOON POWER</b>
+      <p>A one-of-a-kind mix of live-action basketball and animated chaos.</p>
+    </div>
+    <div class="fact">
+      <b>LET'S JAM</b>
+      <p>Teamwork, imagination, and a ridiculously good time.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SPACE JAM '96 — TUNE SQUAD HQ</strong>
+  <p>Made for fans of basketball, cartoons, and cosmic-sized fun.</p>
+  <small>Unofficial fan-made tribute website.</small>
+</footer>
+
+<!-- CHARACTER PROFILE -->
+<div class="modal" id="characterModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="close" id="closeCharacter">×</button>
+    <div class="eyebrow">TUNE SQUAD PLAYER FILE</div>
+
+    <div class="character-hero">
+      <div class="portrait" id="characterEmoji"></div>
+      <div>
+        <span class="character-tag" id="characterRole"></span>
+        <h2 id="characterName"></h2>
+      </div>
+    </div>
+
+    <p id="characterBio"></p>
+
+    <div class="character-stats" id="characterStats"></div>
+
+    <div class="profile-nav">
+      <button class="btn secondary" id="prevCharacter">← Previous</button>
+      <button class="btn primary" id="nextCharacter">Next player →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRIVIA -->
+<div class="modal" id="quizModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="close" id="closeQuiz">×</button>
+    <div class="eyebrow">TUNE SQUAD TRIVIA</div>
+    <h2 id="quizTitle">Question 1</h2>
+    <p id="quizQuestion"></p>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p id="quizFeedback"></p>
+  </div>
+</div>
+
+<script>
+// CHARACTER INFORMATION
+
+const roster = [
+ {
+  name:"Bugs Bunny",emoji:"🐰",role:"THE CAPTAIN",
+  bio:"The wisecracking rabbit with nerves of steel. Bugs keeps the team focused, stays cool under pressure, and always has one more trick up his sleeve.",
+  stats:[["COURT IQ","99"],["TEAM SPIRIT","100"],["SIGNATURE MOVE","Carrot"]]
+ },
+ {
+  name:"Daffy Duck",emoji:"🦆",role:"THE WILDCARD",
+  bio:"Loud, dramatic, and absolutely convinced he deserves the spotlight. Daffy brings unpredictable energy to every play.",
+  stats:[["CONFIDENCE","MAX"],["CHAOS","95"],["SPECIALTY","Showtime"]]
+ },
+ {
+  name:"Michael Jordan",emoji:"🏀",role:"THE LEGEND",
+  bio:"The basketball superstar recruited to help the Tune Squad take on the Monstars. Cool-headed, competitive, and ready for the biggest game in the universe.",
+  stats:[["CLUTCH","99"],["LEADERSHIP","98"],["SPECIALTY","The dunk"]]
+ },
+ {
+  name:"Porky Pig",emoji:"🐷",role:"THE HEART",
+  bio:"A kind-hearted teammate who reminds the squad that courage is not about being the loudest player. Every member matters.",
+  stats:[["LOYALTY","100"],["COURAGE","90"],["SPECIALTY","Teamwork"]]
+ },
+ {
+  name:"Sylvester",emoji:"🐱",role:"THE DEFENDER",
+  bio:"Persistent and determined, Sylvester never gives up on a play. His energy is all about chasing the next opportunity.",
+  stats:[["PERSISTENCE","100"],["REFLEXES","88"],["SPECIALTY","The chase"]]
+ },
+ {
+  name:"Tweety",emoji:"🐤",role:"THE SPARK",
+  bio:"Small, clever, and full of confidence. Tweety proves that size has nothing to do with the size of your contribution.",
+  stats:[["AGILITY","98"],["WIT","96"],["SPECIALTY","Surprise"]]
+ },
+ {
+  name:"Pepe Le Pew",emoji:"🦨",role:"THE SHOWMAN",
+  bio:"A theatrical personality who brings plenty of flair. His biggest contribution is making every entrance memorable.",
+  stats:[["FLAIR","100"],["CHARISMA","92"],["SPECIALTY","The entrance"]]
+ },
+ {
+  name:"Lola Bunny",emoji:"🐦",role:"THE PLAYMAKER",
+  bio:"Confident, quick, and seriously skilled. Lola is a standout player who lets her talent do the talking.",
+  stats:[["SKILL","99"],["FOCUS","98"],["SPECIALTY","Fast break"]]
+ }
+];
+
+// CREATE CHARACTER CARDS
+
+const grid = document.getElementById("teamGrid");
+
+roster.forEach((c,index) => {
+  const card = document.createElement("button");
+  card.className = "player";
+  card.innerHTML = `
+    <span class="emoji">${c.emoji}</span>
+    <small>${c.role}</small>
+    <h3>${c.name}</h3>
+    <p>${c.bio.substring(0,85)}...</p>
+    <span class="tap-hint">MEET CHARACTER →</span>
+  `;
+  card.addEventListener("click",() => openCharacter(index));
+  grid.appendChild(card);
+});
+
+// CHARACTER PROFILES
+
+let activeCharacter = 0;
+
+const characterModal = document.getElementById("characterModal");
+
+function openCharacter(index) {
+  activeCharacter = index;
+  renderCharacter();
+  characterModal.classList.add("open");
+}
+
+function renderCharacter() {
+  const c = roster[activeCharacter];
+
+  document.getElementById("characterEmoji").textContent = c.emoji;
+  document.getElementById("characterRole").textContent = c.role;
+  document.getElementById("characterName").textContent = c.name;
+  document.getElementById("characterBio").textContent = c.bio;
+
+  const stats = document.getElementById("characterStats");
+  stats.innerHTML = "";
+
+  c.stats.forEach(s => {
+    const item = document.createElement("div");
+    item.innerHTML = `<b>${s[1]}</b><small>${s[0]}</small>`;
+    stats.appendChild(item);
+  });
+}
+
+document.getElementById("closeCharacter").onclick = () => {
+  characterModal.classList.remove("open");
+};
+
+document.getElementById("prevCharacter").onclick = () => {
+  activeCharacter = (activeCharacter + roster.length - 1) % roster.length;
+  renderCharacter();
+};
+
+document.getElementById("nextCharacter").onclick = () => {
+  activeCharacter = (activeCharacter + 1) % roster.length;
+  renderCharacter();
+};
+
+characterModal.addEventListener("click",e => {
+  if(e.target === characterModal) {
+    characterModal.classList.remove("open");
+  }
+});
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.onclick = () => navLinks.classList.toggle("show");
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.onclick = () => navLinks.classList.remove("show");
+});
+
+// BASKETBALL GAME
+
+let score = 0;
+let busy = false;
+
+const ball = document.getElementById("ball");
+const scoreEl = document.getElementById("score");
+const message = document.getElementById("gameMessage");
+
+document.getElementById("shootBtn").onclick = () => {
+  if(busy) return;
+
+  busy = true;
+
+  const made = Math.random() > 0.42;
+
+  ball.style.left = "78%";
+  ball.style.bottom = "68%";
+  ball.style.transform = "scale(.7) rotate(540deg)";
+
+  message.textContent = "And the ball is in the air...";
+
+  setTimeout(() => {
+    if(made) {
+      score += 2;
+      message.textContent = "SWISH! NOTHING BUT NET! +2";
+    } else {
+      message.textContent = "So close! Try another shot!";
+    }
+
+    scoreEl.textContent = score;
+
+    ball.style.left = "14%";
+    ball.style.bottom = "28%";
+    ball.style.transform = "";
+
+    busy = false;
+  },650);
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  score = 0;
+  scoreEl.textContent = 0;
+  message.textContent = "Fresh court. Fresh start!";
+};
+
+// TRIVIA QUIZ
+
+const questions = [
+ {
+  q:"What year was the original Space Jam released?",
+  a:["1989","1996","2001"],
+  correct:1,
+  why:"Correct! Space Jam premiered in 1996."
+ },
+ {
+  q:"Which basketball superstar teamed up with the Looney Tunes?",
+  a:["Michael Jordan","Kobe Bryant","LeBron James"],
+  correct:0,
+  why:"That's right! Michael Jordan joined the Tune Squad."
+ },
+ {
+  q:"What is the name of the cartoon team?",
+  a:["Galaxy Goons","The Tune Squad","Hoop Troop"],
+  correct:1,
+  why:"You got it! The Tune Squad!"
+ }
+];
+
+let qi = 0;
+let correct = 0;
+
+const modal = document.getElementById("quizModal");
+
+function startQuiz() {
+  qi = 0;
+  correct = 0;
+  modal.classList.add("open");
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[qi];
+
+  document.getElementById("quizTitle").textContent =
+    `Question ${qi+1} of ${questions.length}`;
+
+  document.getElementById("quizQuestion").textContent = q.q;
+
+  const options = document.getElementById("quizOptions");
+  const feedback = document.getElementById("quizFeedback");
+
+  options.innerHTML = "";
+  feedback.textContent = "";
+
+  q.a.forEach((answer,index) => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+
+    button.onclick = () => {
+      [...options.children].forEach(b => b.disabled = true);
+
+      if(index === q.correct) {
+        correct++;
+      }
+
+      feedback.textContent = q.why;
+
+      const next = document.createElement("button");
+      next.className = "btn primary";
+
+      next.textContent =
+        qi === questions.length-1
+        ? "See my score"
+        : "Next question →";
+
+      next.onclick = () => {
+        qi++;
+
+        if(qi < questions.length) {
+          showQuestion();
+        } else {
+          finishQuiz();
+        }
+      };
+
+      options.appendChild(next);
+    };
+
+    options.appendChild(button);
+  });
+}
+
+function finishQuiz() {
+  document.getElementById("quizTitle").textContent =
+    `You scored ${correct}/${questions.length}!`;
+
+  document.getElementById("quizQuestion").textContent =
+    correct === 3
+    ? "MVP STATUS: LEGENDARY!"
+    : "Great game! Time for another round!";
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  const options = document.getElementById("quizOptions");
+  options.innerHTML = "";
+
+  const again = document.createElement("button");
+  again.textContent = "Play again";
+  again.onclick = startQuiz;
+
+  options.appendChild(again);
+}
+
+document.getElementById("quizBtn").onclick = startQuiz;
+
+document.getElementById("closeQuiz").onclick = () => {
+  modal.classList.remove("open");
+};
+
+modal.addEventListener("click",e => {
+  if(e.target === modal) {
+    modal.classList.remove("open");
+  }
+});
+
+// CLOSE POPUPS WITH ESCAPE
+
+document.addEventListener("keydown",e => {
+  if(e.key === "Escape") {
+    modal.classList.remove("open");
+    characterModal.classList.remove("open");
+  }
+});
+
+</script>
+</body>
+</html>
